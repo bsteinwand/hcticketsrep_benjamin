@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Ticket Comment</title>
+</head>
+<body>
+
+<h1>Add Comment</h1>
+
+<h2>Ticket Details</h2>
+<p><strong>Ticket ID:</strong> <span th:text="${ticket.id}"></span></p>
+<p><strong>Title:</strong> <span th:text="${ticket.title}"></span></p>
+<p><strong>Description:</strong> <span th:text="${ticket.description}"></span></p>
+<p><strong>Status:</strong> <span th:text="${ticket.status}"></span></p>
+<p><strong>Application:</strong> <span th:text="${application.appName}"></span></p>
+<p><strong>Created:</strong> <span th:text="${#temporals.format(ticket.creationDate, 'yyyy-MM-dd HH:mm a')}"></span></p>
+
+<p>
+    <a th:href="@{/ticketcomment/ticket/{ticketId}(ticketId=${ticket.id})}">
+        View All Comments for This Ticket
+    </a>
+</p>
+
+<hr>
+
+<form th:action="@{/ticketcomment}" th:object="${comment}" method="post">
+    <input type="hidden" th:field="*{ticketId}" />
+
+    <div>
+        <label for="title">Comment Title</label>
+        <input type="text" id="title" th:field="*{title}" />
+        <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="commentText">Comment Description</label><br>
+        <textarea id="commentText" th:field="*{commentText}" rows="5" cols="60"></textarea>
+        <div th:if="${#fields.hasErrors('commentText')}" th:errors="*{commentText}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>
+            <input type="checkbox" th:field="*{internalComment}" />
+            Internal Comment
+        </label>
+    </div>
+
+    <div>
+        <label>
+            <input type="checkbox" th:field="*{solutionComment}" />
+            Mark as Solution Comment
+        </label>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="parentCommentId">Parent Comment ID (optional)</label>
+        <input type="number" id="parentCommentId" th:field="*{parentCommentId}" />
+    </div>
+
+    <br>
+
+    <button type="submit">Post Comment</button>
+</form>
+
+<hr>
+
+<h2>Recent Comments</h2>
+
+<div th:if="${#lists.isEmpty(comments)}">
+    <p>No comments yet.</p>
+</div>
+
+<div th:if="${!#lists.isEmpty(comments)}">
+    <div th:each="comment : ${comments}" style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <p>
+            <strong>Title:</strong>
+            <span th:text="${comment.title}"></span>
+        </p>
+
+        <p>
+            <strong>Preview:</strong>
+            <span th:text="${comment.commentText != null and comment.commentText.length() > 40
+                ? comment.commentText.substring(0, 40) + '...'
+                : comment.commentText}">
+            </span>
+        </p>
+
+		<p>
+		    <strong>Date:</strong>
+		    <span th:text="${comment.localCommentDate}"></span>
+		</p>
+
+        <p th:if="${comment.solutionComment}">
+            <strong>Solution Comment</strong>
+        </p>
+
+        <p>
+            <a th:href="@{/ticketcomment/{id}(id=${comment.id})}">
+                View Details
+            </a>
+        </p>
+    </div>
+</div>
+
+<p>
+    <a th:href="@{/ticketcomment/ticket/{ticketId}(ticketId=${ticket.id})}">
+        View Full Comment Activity
+    </a>
+</p>
+
+</body>
+</html>

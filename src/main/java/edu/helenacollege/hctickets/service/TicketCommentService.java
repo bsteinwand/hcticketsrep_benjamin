@@ -15,6 +15,8 @@ public interface TicketCommentService {
     TicketCommentResponseDto findById(Integer id);
 
     List<TicketCommentResponseDto> findAll();
+    
+    List<TicketCommentResponseDto> findByTicketId(Integer ticketId);
 
     void delete(Integer id);
 }

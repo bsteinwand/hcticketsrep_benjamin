@@ -1,6 +1,7 @@
 package edu.helenacollege.hctickets.model;
 
 import java.time.OffsetDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -16,7 +17,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-
 
 @Entity
 @Table(name = "TicketComment", schema = "hctickets")
@@ -37,12 +37,18 @@ public class TicketComment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "UserId")
     private User user;
+    
+    @Column(name = "Title", nullable = false, length = 1000)
+    private String title;
 
     @Column(name = "CommentText", nullable = false, length = 1000)
     private String commentText;
 
     @Column(name = "InternalComment", nullable = false)
     private Boolean internalComment;
+    
+    @Column(name = "SolutionComment", nullable = false)
+    private Boolean solutionComment;
 
     @Column(name = "CommentDate", nullable = false)
     private OffsetDateTime commentDate;
@@ -50,5 +56,6 @@ public class TicketComment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ParentCommentId")
     private TicketComment parentComment;
+    
 
 }

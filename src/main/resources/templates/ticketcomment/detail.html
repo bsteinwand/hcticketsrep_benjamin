@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comment Details</title>
+</head>
+<body>
+
+<h1>Comment Details</h1>
+
+<div th:if="${comment.internalComment}">
+    <p>This is an internal comment and is not visible to the app user.</p>
+</div>
+
+<div th:if="${!comment.internalComment}">
+    <p><strong>Comment ID:</strong> <span th:text="${comment.id}"></span></p>
+    <p><strong>Title:</strong> <span th:text="${comment.title}"></span></p>
+    <p><strong>Comment Details:</strong> <span th:text="${comment.commentText}"></span></p>
+    <p><strong>Author First Name:</strong> <span th:text="${comment.userFirstName}"></span></p>
+    <p><strong>Date Created:</strong> <span th:text="${comment.localCommentDate}"></span></p>
+
+    <p th:if="${comment.solutionComment}">
+        <strong>Solution Comment</strong>
+    </p>
+</div>
+
+<hr>
+
+<p>
+    <a th:href="@{/ticket/{ticketId}(ticketId=${comment.ticketId})}">
+        View Originating Ticket
+    </a>
+</p>
+
+<p th:if="${comment.parentCommentId != null}">
+    <a th:href="@{/ticketcomment/{id}(id=${comment.parentCommentId})}">
+        View Originating Ticket Comment
+    </a>
+</p>
+
+<p>
+    <a th:href="@{/ticketcomment/{id}/create(id=${comment.id})}">
+        Create Follow Up Comment
+    </a>
+</p>
+
+<p>
+    <a th:href="@{/ticketcomment/ticket/{ticketId}(ticketId=${comment.ticketId})}">
+        Back to Ticket Comment List
+    </a>
+</p>
+
+</body>
+</html>

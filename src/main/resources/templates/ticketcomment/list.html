@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Comments</title>
+</head>
+<body>
+
+<h1>Comments for Ticket</h1>
+
+<h2>Ticket Details</h2>
+<p><strong>Ticket ID:</strong> <span th:text="${ticket.id}"></span></p>
+<p><strong>Title:</strong> <span th:text="${ticket.title}"></span></p>
+<p><strong>Status:</strong> <span th:text="${ticket.status}"></span></p>
+
+<hr>
+
+<h2>Comment Activity</h2>
+
+<div th:if="${#lists.isEmpty(comments)}">
+    <p>No comments exist for this ticket.</p>
+</div>
+
+<div th:if="${!#lists.isEmpty(comments)}">
+    <div th:each="comment : ${comments}" style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <p>
+            <strong>Preview:</strong>
+            <span th:text="${comment.commentText != null and comment.commentText.length() > 20
+                ? comment.commentText.substring(0, 20) + '...'
+                : comment.commentText}">
+            </span>
+        </p>
+
+        <p>
+            <a th:href="@{/ticketcomment/{id}(id=${comment.id})}">
+                View Comment Details
+            </a>
+        </p>
+    </div>
+</div>
+
+<hr>
+
+<p>
+    <a th:href="@{/ticketcomment/{ticketId}/new(ticketId=${ticket.id})}">
+        Add Comment
+    </a>
+</p>
+
+</body>
+</html>
