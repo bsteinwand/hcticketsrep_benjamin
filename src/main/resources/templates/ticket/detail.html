@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Details</title>
+</head>
+<body>
+
+<h1>Ticket Details</h1>
+
+<p><strong>Ticket ID:</strong> <span th:text="${ticket.id}"></span></p>
+<p><strong>Title:</strong> <span th:text="${ticket.title}"></span></p>
+<p><strong>Description:</strong> <span th:text="${ticket.description}"></span></p>
+<p><strong>Status:</strong> <span th:text="${ticket.status}"></span></p>
+<p><strong>Visibility:</strong> <span th:text="${ticket.visibility}"></span></p>
+<p><strong>Created By:</strong> <span th:text="${ticket.createdBy.firstName}"></span></p>
+
+<p>
+    <a th:href="@{/ticket/{ticketId}/duplicate(ticketId=${ticket.id})}">
+        Duplicate Ticket
+    </a>
+</p>
+
+</body>
+</html>

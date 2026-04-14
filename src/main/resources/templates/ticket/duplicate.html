@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Duplicate Ticket</title>
+</head>
+<body>
+
+<h1>Duplicate Ticket</h1>
+
+<h2>Original Ticket</h2>
+<p><strong>Ticket ID:</strong> <span th:text="${originalTicket.id}"></span></p>
+<p><strong>Title:</strong> <span th:text="${originalTicket.title}"></span></p>
+<p><strong>Description:</strong> <span th:text="${originalTicket.description}"></span></p>
+<p><strong>Status:</strong> <span th:text="${originalTicket.status}"></span></p>
+
+<hr>
+
+<form th:action="@{/ticket/{ticketId}/duplicate(ticketId=${originalTicket.id})}"
+      th:object="${duplicateTicket}"
+      method="post">
+
+    <input type="hidden" th:field="*{applicationId}" />
+
+    <div>
+        <label for="title">Title</label>
+        <input type="text" id="title" th:field="*{title}" />
+        <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="description">Description</label><br>
+        <textarea id="description" th:field="*{description}" rows="5" cols="60"></textarea>
+        <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="status">Status</label>
+        <input type="text" id="status" th:field="*{status}" />
+        <div th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="visibility">Visibility</label>
+        <input type="text" id="visibility" th:field="*{visibility}" />
+        <div th:if="${#fields.hasErrors('visibility')}" th:errors="*{visibility}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="createdByUserId">Created By</label>
+        <select id="createdByUserId" th:field="*{createdByUserId}">
+            <option value="">-- Select Active User --</option>
+            <option th:each="uar : ${activeUserRoles}"
+                    th:value="${uar.user.id}"
+                    th:text="${uar.user.firstName + ' ' + uar.user.lastName}">
+            </option>
+        </select>
+        <div th:if="${#fields.hasErrors('createdByUserId')}" th:errors="*{createdByUserId}"></div>
+    </div>
+
+    <br>
+
+    <button type="submit">Create Duplicate Ticket</button>
+</form>
+
+</body>
+</html>
